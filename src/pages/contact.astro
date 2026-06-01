@@ -54,25 +54,27 @@ const details = [
     <ul class="mt-8 space-y-3">
       {
         details.map((d) => (
-          <li class="flex items-center gap-3 text-sm">
+          <li class="flex items-start gap-3 text-sm">
             <Icon
               name={d.icon}
-              class="h-5 w-5 shrink-0 text-brand"
+              class="mt-0.5 h-5 w-5 shrink-0 text-brand"
               aria-hidden="true"
             />
-            <span class="w-20 shrink-0 text-brand-grey">{d.label}</span>
+            <span class="w-16 shrink-0 text-muted sm:w-20">{d.label}</span>
             {d.href ? (
               <a
                 href={d.href}
                 {...(d.href.startsWith("http")
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                class="font-medium text-brand hover:text-brand-hover hover:underline"
+                class="min-w-0 break-words font-medium text-brand hover:text-brand-hover hover:underline"
               >
                 {d.value}
               </a>
             ) : (
-              <span class="font-medium text-brand-dark">{d.value}</span>
+              <span class="min-w-0 break-words font-medium text-text">
+                {d.value}
+              </span>
             )}
           </li>
         ))
