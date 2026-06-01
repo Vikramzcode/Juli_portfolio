@@ -1,0 +1,162 @@
+---
+import Icon from "../components/Icon.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../site";
+
+// If FORMSPREE_ID is set at build time the form posts to Formspree;
+// otherwise it falls back to composing a mailto: with the visitor's input.
+const formspreeId = import.meta.env.FORMSPREE_ID;
+const formspreeAction = formspreeId
+  ? `https://formspree.io/f/${formspreeId}`
+  : undefined;
+
+const details = [
+  {
+    icon: "mail",
+    label: "Email",
+    value: SITE.email,
+    href: `mailto:${SITE.email}`,
+  },
+  {
+    icon: "phone",
+    label: "Phone",
+    value: SITE.phone,
+    href: `tel:${SITE.phone.replace(/\s+/g, "")}`,
+  },
+  {
+    icon: "linkedin",
+    label: "LinkedIn",
+    value: "linkedin.com/in/juli-dhakad",
+    href: SITE.linkedin,
+  },
+  {
+    icon: "map-pin",
+    label: "Based in",
+    value: SITE.location,
+    href: null,
+  },
+];
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch with Juli Dhakad about data / business analyst roles, starting May 2026."
+>
+  <section class="mx-auto max-w-[720px] px-5 py-12 sm:py-16">
+    <h1 class="text-3xl font-bold tracking-tight text-brand-dark sm:text-4xl">
+      Contact
+    </h1>
+    <p class="mt-3 text-brand-grey">
+      Open to {SITE.openTo.charAt(0).toLowerCase() + SITE.openTo.slice(1)}.
+    </p>
+
+    <!-- Direct contact methods -->
+    <ul class="mt-8 space-y-3">
+      {
+        details.map((d) => (
+          <li class="flex items-center gap-3 text-sm">
+            <Icon
+              name={d.icon}
+              class="h-5 w-5 shrink-0 text-brand"
+              aria-hidden="true"
+            />
+            <span class="w-20 shrink-0 text-brand-grey">{d.label}</span>
+            {d.href ? (
+              <a
+                href={d.href}
+                {...(d.href.startsWith("http")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                class="font-medium text-brand hover:text-brand-hover hover:underline"
+              >
+                {d.value}
+              </a>
+            ) : (
+              <span class="font-medium text-brand-dark">{d.value}</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Contact form -->
+    <form
+      id="contact-form"
+      class="mt-12 grid gap-4"
+      method={formspreeAction ? "POST" : undefined}
+      action={formspreeAction}
+      data-mode={formspreeAction ? "formspree" : "mailto"}
+      data-email={SITE.email}
+    >
+      <h2 class="text-xl font-semibold text-brand-dark">Send a message</h2>
+
+      <div class="grid gap-1.5">
+        <label for="name" class="text-sm font-medium text-brand-dark"
+          >Name</label
+        >
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          autocomplete="name"
+          class="rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+        />
+      </div>
+
+      <div class="grid gap-1.5">
+        <label for="email" class="text-sm font-medium text-brand-dark"
+          >Email</label
+        >
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          class="rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+        />
+      </div>
+
+      <div class="grid gap-1.5">
+        <label for="message" class="text-sm font-medium text-brand-dark"
+          >Message</label
+        >
+        <textarea
+          id="message"
+          name="message"
+          required
+          rows="5"
+          class="rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+        ></textarea>
+      </div>
+
+      <div>
+        <button type="submit" class="btn btn-primary">
+          <Icon name="send" class="h-4 w-4" />
+          Send message
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <script>
+    // Mailto fallback: when no Formspree endpoint is configured, compose a
+    // mailto: link from the form fields so submitting opens the mail client.
+    const form = document.getElementById("contact-form") as HTMLFormElement | null;
+    if (form && form.dataset.mode === "mailto") {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const name = String(data.get("name") ?? "");
+        const email = String(data.get("email") ?? "");
+        const message = String(data.get("message") ?? "");
+        const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+        const body = encodeURIComponent(
+          `${message}\n\n— ${name}\n${email}`,
+        );
+        window.location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
+      });
+    }
+  </script>
+</BaseLayout>

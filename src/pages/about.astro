@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../site";
+---
+
+<BaseLayout
+  title="About"
+  description="How Juli Dhakad approaches analyst work: business question first, assumptions documented, every output sanity-checked."
+>
+  <section class="mx-auto max-w-[720px] px-5 py-12 sm:py-16">
+    <h1 class="text-3xl font-bold tracking-tight text-brand-dark sm:text-4xl">
+      About
+    </h1>
+
+    <div class="prose mt-8">
+      <p>
+        I'm Juli Dhakad — a final-year Computer Science engineering student at
+        University Institute of Technology, RGPV Shivpuri, finishing my B.Tech
+        in May 2026. I'm focused on data and business analytics, and I learn by
+        building on real client work.
+      </p>
+
+      <p>Over the past year I have:</p>
+
+      <ul>
+        <li>
+          Built an end-to-end 14-feature retail analytics platform for the
+          RetailCo Q1 Sales Audit — cleaning three raw CSVs from a 33/100 to a
+          100/100 quality score, then layering KPI, forecasting, and anomaly
+          engines, a multi-page Power BI dashboard, and a FastAPI service into
+          one coherent story for a CFO presentation.
+        </li>
+        <li>
+          Cleaned and transformed 11K+ rows × 5K+ columns of business data for
+          Katyani AgriTech using Excel and Python, then loaded it into MySQL for
+          analyst-ready querying.
+        </li>
+        <li>
+          Built an interactive Power BI dashboard for Madhav Store to monitor
+          revenue and product KPIs, replacing manual Excel reporting.
+        </li>
+        <li>
+          Worked through the Data Analyst Mastery Program internship, where I
+          practised the full data-analyst loop: raw PDF → cleaned CSV → MySQL →
+          SQL queries → Power BI dashboard, with AWS S3 for sharing.
+        </li>
+      </ul>
+
+      <h2>How I think about analyst work</h2>
+
+      <ol>
+        <li>
+          The business question comes first. A clean dataset that answers the
+          wrong question is wasted effort.
+        </li>
+        <li>
+          Document assumptions out loud. Silent decisions become bugs that
+          surface in front of stakeholders.
+        </li>
+        <li>
+          Sanity-check every output. "Is this number realistic?" is the cheapest
+          bug-catcher I know.
+        </li>
+        <li>
+          End-of-day reflection in writing: what I learned, what was hardest,
+          what I'll improve tomorrow.
+        </li>
+      </ol>
+
+      <p>
+        I'm based in Gwalior, comfortable working remotely, and open to data
+        analyst / business analyst roles in India starting May 2026.
+      </p>
+
+      <p>
+        Outside work: I speak Hindi (fluently) and English (conversationally),
+        and I'm slowly building fluency in writing analyst-style reports in both
+        languages.
+      </p>
+    </div>
+
+    <!-- Editable monthly via SITE.currentlyLearning in src/site.ts -->
+    <p
+      class="mt-10 rounded-lg border border-border border-l-4 border-l-brand bg-surface px-5 py-4 text-sm text-muted"
+    >
+      <span class="font-semibold text-text">Currently learning:</span>
+      {SITE.currentlyLearning}
+    </p>
+  </section>
+</BaseLayout>

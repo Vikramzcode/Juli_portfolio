@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  heading: string;
+  icon: string;
+  items: string[];
+}
+
+const { heading, icon, items } = Astro.props;
+---
+
+<div class="card p-6">
+  <h3 class="flex items-center gap-2 text-base font-semibold text-brand-dark">
+    <Icon name={icon} class="h-5 w-5 text-brand" aria-hidden="true" />
+    {heading}
+  </h3>
+  <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-brand-dark">
+    {
+      items.map((item) => (
+        <li class="flex gap-2.5">
+          <Icon
+            name="check"
+            class="mt-1 h-3.5 w-3.5 shrink-0 text-success"
+          />
+          <span>{item}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>

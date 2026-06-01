@@ -1,0 +1,32 @@
+# build output
+dist/
+.output/
+
+# dependencies
+node_modules/
+
+# astro
+.astro/
+
+# env
+.env
+.env.production
+.env.local
+
+# logs / os
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# internal working docs / source files (not part of the published site)
+/juli_portfolio_prompt.md
+/PROJECT_BRIEF.md
+/Juli_Dhakad_Resume*.pdf
+
+# stray scaffold + local tooling state
+ecliptic-ephemera/
+.agents/
+.claude/
+.dist/
+skills-lock.json

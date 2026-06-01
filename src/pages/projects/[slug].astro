@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CaseStudyLayout from "../../components/CaseStudyLayout.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, role, tools, duration, tagline } = project.data;
+---
+
+<BaseLayout title={project.data.cardTitle} description={tagline}>
+  <CaseStudyLayout title={title} role={role} tools={tools} duration={duration}>
+    <Content />
+  </CaseStudyLayout>
+</BaseLayout>

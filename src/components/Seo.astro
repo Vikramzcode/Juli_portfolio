@@ -1,0 +1,106 @@
+---
+import { SITE } from "../site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = SITE.description } = Astro.props;
+
+// Pages pass a short title; the homepage passes none and uses the full title.
+const pageTitle = title ? `${title} — ${SITE.name}` : SITE.title;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL("/og-image.png", Astro.site).href;
+const siteUrl = new URL("/", Astro.site).href;
+
+// Structured data so search engines can read who this is and what she does —
+// helps surface the site for "business analyst" / "data analyst" queries.
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  jobTitle: ["Business Analyst", "Data Analyst"],
+  description: SITE.description,
+  url: siteUrl,
+  email: `mailto:${SITE.email}`,
+  telephone: SITE.phone,
+  image: ogImage,
+  sameAs: [SITE.linkedin],
+  knowsAbout: [
+    "Business Analysis",
+    "Data Analysis",
+    "SQL",
+    "Python",
+    "Pandas",
+    "Power BI",
+    "Microsoft Excel",
+    "KPI Dashboards",
+    "Data Visualization",
+    "Forecasting",
+    "Business Intelligence",
+  ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Gwalior",
+    addressRegion: "Madhya Pradesh",
+    addressCountry: "IN",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "University Institute of Technology, RGPV Shivpuri",
+  },
+};
+
+const siteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE.title,
+  url: siteUrl,
+  description: SITE.description,
+};
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<meta name="keywords" content={SITE.keywords} />
+<meta name="author" content={SITE.name} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href={canonical} />
+
+<!-- Browser UI colour per theme -->
+<meta
+  name="theme-color"
+  content="#fafafa"
+  media="(prefers-color-scheme: light)"
+/>
+<meta
+  name="theme-color"
+  content="#0b1220"
+  media="(prefers-color-scheme: dark)"
+/>
+
+<!-- Open Graph -->
+<meta property="og:type" content="profile" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${SITE.name} — ${SITE.role}`} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- Structured data -->
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify(personLd)}
+/>
+<script type="application/ld+json" set:html={JSON.stringify(siteLd)} />

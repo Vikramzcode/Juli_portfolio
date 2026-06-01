@@ -1,0 +1,52 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  title: string;
+  role: string;
+  tools: string;
+  duration: string;
+}
+
+const { title, role, tools, duration } = Astro.props;
+---
+
+<article class="mx-auto max-w-[720px] px-5 py-12 sm:py-16">
+  <a
+    href="/projects"
+    class="inline-flex items-center gap-1 text-sm font-medium text-brand hover:text-brand-hover hover:underline"
+  >
+    <Icon name="arrow-left" class="h-4 w-4" />
+    All projects
+  </a>
+
+  <header class="mt-6">
+    <h1
+      class="text-3xl font-bold leading-tight tracking-tight text-brand-dark sm:text-[2.25rem]"
+    >
+      {title}
+    </h1>
+    <p class="mt-3 font-mono text-sm text-brand-grey">
+      <span class="font-semibold text-brand-dark">Role:</span>
+      {role} · <span class="font-semibold text-brand-dark">Tools:</span>
+      {tools} · <span class="font-semibold text-brand-dark">Duration:</span>
+      {duration}
+    </p>
+  </header>
+
+  <hr class="my-8 border-border" />
+
+  <div class="prose">
+    <slot />
+  </div>
+
+  <hr class="mt-12 border-border" />
+
+  <a
+    href="/projects"
+    class="mt-8 inline-flex items-center gap-1 text-sm font-medium text-brand hover:text-brand-hover hover:underline"
+  >
+    <Icon name="arrow-left" class="h-4 w-4" />
+    Back to all projects
+  </a>
+</article>

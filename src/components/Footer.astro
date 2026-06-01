@@ -1,0 +1,20 @@
+---
+import { SITE } from "../site";
+---
+
+<footer class="mt-20 border-t border-border">
+  <div
+    class="mx-auto max-w-[1100px] px-5 py-8 text-sm text-brand-grey"
+  >
+    <p>
+      <span class="font-medium text-brand-dark">{SITE.name}</span> · Data analyst
+      · Gwalior, India ·
+      <a
+        href={`mailto:${SITE.email}`}
+        class="text-brand hover:text-brand-hover hover:underline"
+        >{SITE.email}</a
+      >
+    </p>
+    <p class="mt-1">© 2026 · Built with Astro and Tailwind</p>
+  </div>
+</footer>

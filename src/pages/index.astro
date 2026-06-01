@@ -1,0 +1,368 @@
+---
+import { getCollection } from "astro:content";
+import Icon from "../components/Icon.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SkillBlock from "../components/SkillBlock.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+// The lowest-order project is the flagship and gets a full-width card.
+const [flagship, ...otherProjects] = projects;
+
+const skills = [
+  {
+    heading: "Data & Querying",
+    icon: "database",
+    items: [
+      "SQL — joins, CTEs, window functions (RANK, LAG, cumulative)",
+      "Python — Pandas & NumPy for cleanup and analysis",
+      "Excel — pivot tables, VLOOKUP/XLOOKUP, dashboards",
+      "Data ingestion — PDF / CSV → MySQL pipelines",
+      "Data-quality frameworks — automated 0–100 scoring",
+    ],
+  },
+  {
+    heading: "Analytics & Reporting",
+    icon: "bar-chart-3",
+    items: [
+      "Power BI — multi-page KPI dashboards, DAX, drill-through",
+      "Forecasting — Holt-Winters, 90-day with confidence bands",
+      "Anomaly detection & profitability (BCG-matrix) analysis",
+      "Executive reporting — automated PDF reports and slide decks",
+    ],
+  },
+  {
+    heading: "Engineering & Workflow",
+    icon: "cloud",
+    items: [
+      "FastAPI — analytics API with 10 endpoints + Swagger docs",
+      "AWS S3 — storing and sharing analytical reports",
+      "Remote delivery — independent, deadline-driven",
+      "Stakeholder communication — Hindi & English",
+    ],
+  },
+];
+
+const education = [
+  {
+    period: "2022 – 2026 (expected)",
+    programme: "B.Tech, Computer Science & Engineering",
+    institution: "University Institute of Technology, RGPV Shivpuri (M.P.)",
+    result: "CGPA 7.3 / 10",
+  },
+  {
+    period: "Until Jul 2022",
+    programme: "Class 12th",
+    institution: "Government Higher Secondary School, Mohana, Gwalior",
+    result: "83.8%",
+  },
+];
+
+const timeline = [
+  {
+    date: "2025",
+    title: "RetailCo Q1 Sales Audit · 14-feature analytics & decision platform",
+    detail:
+      "Cleaned 3 raw CSVs to a 100/100 quality score, then built KPI, forecasting, and anomaly engines, a multi-page Power BI dashboard, and a FastAPI service — presented to a CFO.",
+  },
+  {
+    date: "Jul 2025",
+    title: "Data Analyst Intern, Data Analyst Mastery Program",
+    detail:
+      "Cleaned 11K+ row datasets, built PDF→CSV→MySQL pipeline, shipped Power BI dashboard, used AWS S3 for sharing.",
+  },
+  {
+    date: "Apr 2025",
+    title: "Madhav Store · Sales Reporting & Dashboard project",
+    detail: null,
+  },
+  {
+    date: "Feb 2025",
+    title: "Katyani AgriTech · Data Organization & Business Support",
+    detail: null,
+  },
+];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div
+      class="relative mx-auto grid max-w-[1100px] items-center gap-12 px-5 pb-14 pt-16 sm:pt-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10"
+    >
+      <div class="hero-fade max-w-[640px]">
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs font-medium text-brand"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-success"></span>
+          Open to analyst roles · May 2026
+        </span>
+        <h1
+          class="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-text sm:text-5xl"
+        >
+          Juli Dhakad
+        </h1>
+        <p class="mt-4 text-xl font-medium leading-snug text-text sm:text-2xl">
+          Business analyst — turning messy business data into KPIs leaders can
+          act on.
+        </p>
+        <p class="mt-5 font-mono text-sm text-muted">
+          Final-year B.Tech (CSE) · Gwalior, India · SQL · Python · Power BI
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/projects" class="btn btn-primary">
+            See projects
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+          <a href="/resume" class="btn btn-secondary">
+            <Icon name="download" class="h-4 w-4" />
+            Download resume
+          </a>
+        </div>
+      </div>
+
+      <!-- Snapshot panel: real numbers from the flagship RetailCo audit -->
+      <div class="hero-fade card p-5 sm:p-6">
+        <div class="flex items-center justify-between">
+          <p class="flex items-center gap-2 text-sm font-semibold text-text">
+            <Icon name="bar-chart-3" class="h-4 w-4 text-brand" />
+            RetailCo Q1 — snapshot
+          </p>
+          <span class="font-mono text-[0.7rem] text-muted">live case study</span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-3 gap-3">
+          {
+            [
+              { v: "$283K", l: "Q1 revenue" },
+              { v: "43%", l: "margin" },
+              { v: "+27%", l: "Q1 growth" },
+            ].map((s) => (
+              <div class="rounded-lg border border-border bg-surface-2 px-3 py-3">
+                <p class="font-mono text-lg font-bold text-text sm:text-xl">
+                  {s.v}
+                </p>
+                <p class="mt-0.5 text-xs text-muted">{s.l}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <!-- Monthly revenue mini bar chart (Jan/Feb/Mar, $K) -->
+        <div class="mt-5">
+          <p class="mb-2 text-xs font-medium text-muted">
+            Monthly revenue ($K)
+          </p>
+          <svg
+            viewBox="0 0 320 130"
+            class="h-auto w-full"
+            role="img"
+            aria-label="Monthly revenue: January 87K, February 85K, March 111K"
+          >
+            {
+              [
+                { m: "Jan", v: 87 },
+                { m: "Feb", v: 85 },
+                { m: "Mar", v: 111 },
+              ].map((d, i) => {
+                const max = 111;
+                const h = Math.round((d.v / max) * 92);
+                const x = 26 + i * 100;
+                const y = 104 - h;
+                return (
+                  <g>
+                    <rect
+                      x={x}
+                      y={y}
+                      width="56"
+                      height={h}
+                      rx="5"
+                      fill="var(--brand)"
+                      opacity={i === 2 ? "1" : "0.55"}
+                    />
+                    <text
+                      x={x + 28}
+                      y={y - 6}
+                      text-anchor="middle"
+                      fill="var(--muted)"
+                      style="font:600 11px var(--font-mono)"
+                    >
+                      {d.v}
+                    </text>
+                    <text
+                      x={x + 28}
+                      y="122"
+                      text-anchor="middle"
+                      fill="var(--muted)"
+                      style="font:11px var(--font-sans)"
+                    >
+                      {d.m}
+                    </text>
+                  </g>
+                );
+              })
+            }
+          </svg>
+          <p class="mt-2 text-xs text-muted">
+            Feb was noise; March is the trajectory. Same numbers in the
+            dashboard, PDF &amp; API.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="mx-auto max-w-[1100px] px-5 py-12">
+    <h2 class="text-sm font-semibold uppercase tracking-wide text-brand-grey">
+      What I work with
+    </h2>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {skills.map((s) => <SkillBlock {...s} />)}
+    </div>
+  </section>
+
+  <!-- Featured projects -->
+  <section class="mx-auto max-w-[1100px] px-5 py-12">
+    <div class="flex items-end justify-between">
+      <h2 class="text-2xl font-semibold tracking-tight text-brand-dark">
+        Featured projects
+      </h2>
+      <a
+        href="/projects"
+        class="text-sm font-medium text-brand hover:text-brand-hover hover:underline"
+        >All projects</a
+      >
+    </div>
+    <!-- Flagship project -->
+    <a
+      href={`/projects/${flagship.id}`}
+      class="group card card-hover mt-6 block p-6 sm:p-8"
+    >
+      <div class="flex flex-wrap items-center gap-3">
+        <span
+          class="rounded-full bg-brand-soft px-2.5 py-0.5 font-mono text-xs font-medium text-brand"
+          >Flagship project</span
+        >
+        <span class="font-mono text-xs text-muted"
+          >{flagship.data.tags.join(" · ")}</span
+        >
+      </div>
+      <h3
+        class="mt-4 text-xl font-semibold text-text group-hover:text-brand sm:text-2xl"
+      >
+        {flagship.data.cardTitle}
+      </h3>
+      <p class="mt-2 max-w-[640px] text-[1.0625rem] leading-snug text-text">
+        {flagship.data.tagline}
+      </p>
+      <p class="mt-3 max-w-[640px] text-sm leading-relaxed text-muted">
+        {flagship.data.outcome}
+      </p>
+
+      {
+        flagship.data.highlights && (
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {flagship.data.highlights.map((h) => (
+              <li class="rounded-md border border-border bg-surface-2 px-3 py-1.5 font-mono text-xs text-text">
+                {h}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      <span
+        class="mt-6 inline-flex items-center gap-1 text-sm font-medium text-brand"
+      >
+        Read the case study
+        <Icon
+          name="arrow-right"
+          class="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+        />
+      </span>
+    </a>
+
+    <!-- Other projects -->
+    <div class="mt-5 grid gap-5 md:grid-cols-2">
+      {
+        otherProjects.map((p) => (
+          <ProjectCard
+            href={`/projects/${p.id}`}
+            cardTitle={p.data.cardTitle}
+            tags={p.data.tags}
+            tagline={p.data.tagline}
+            outcome={p.data.outcome}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="mx-auto max-w-[1100px] px-5 py-12">
+    <h2 class="text-2xl font-semibold tracking-tight text-brand-dark">
+      Education
+    </h2>
+    <div class="mt-6 overflow-x-auto">
+      <table class="w-full min-w-[640px] border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-border text-left text-muted">
+            <th class="py-2.5 pr-4 font-semibold">Period</th>
+            <th class="py-2.5 pr-4 font-semibold">Programme</th>
+            <th class="py-2.5 pr-4 font-semibold">Institution</th>
+            <th class="py-2.5 font-semibold">Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            education.map((row) => (
+              <tr class="border-b border-border align-top">
+                <td class="py-3 pr-4 font-mono text-xs text-brand-grey whitespace-nowrap">
+                  {row.period}
+                </td>
+                <td class="py-3 pr-4 font-medium text-brand-dark">
+                  {row.programme}
+                </td>
+                <td class="py-3 pr-4 text-brand-grey">{row.institution}</td>
+                <td class="py-3 font-mono text-brand-dark whitespace-nowrap">
+                  {row.result}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Experience timeline -->
+  <section class="mx-auto max-w-[1100px] px-5 py-12">
+    <h2 class="text-2xl font-semibold tracking-tight text-brand-dark">
+      Experience
+    </h2>
+    <ol class="mt-6 max-w-[720px] space-y-6 border-l border-border pl-6">
+      {
+        timeline.map((item) => (
+          <li class="relative">
+            <span
+              class="absolute -left-[1.78rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-brand bg-bg"
+              aria-hidden="true"
+            />
+            <p class="font-mono text-xs text-brand-grey">{item.date}</p>
+            <p class="mt-1 font-medium text-brand-dark">{item.title}</p>
+            {item.detail && (
+              <p class="mt-1 text-sm leading-relaxed text-brand-grey">
+                {item.detail}
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</BaseLayout>
